@@ -554,3 +554,75 @@ function minInsertions(s) {
 
   return insertions + open * 2;
 }
+
+// You are given an integer array lights of length n, representing positions 0 through n - 1 on a road.
+
+// For each position i:
+
+// If lights[i] = v, where v > 0, there is a working bulb at position i that illuminates every position from max(0, i - v) to min(n - 1, i + v), inclusive.
+// If lights[i] = 0, there is no working bulb at position i.
+// A position is visible if it is illuminated by at least one working bulb.
+
+// You may install additional bulbs at any positions. Each additional bulb installed at position j illuminates positions from max(0, j - 1) to min(n - 1, j + 1), inclusive.
+
+// Return the minimum number of additional bulbs required to make every position on the road visible.
+
+// Example 1:
+
+// Input:
+// const lights = [0, 0, 0, 0];
+
+// Output: 2
+
+// Explanation:
+
+// One optimal placement is:
+
+// Install an additional bulb at position 1, illuminating positions [0, 1, 2].
+// Install an additional bulb at position 3, illuminating positions [2, 3].
+// Therefore, the minimum number of additional bulbs required is 2.
+/**
+ * @param {number[]} lights
+ * @return {number}
+ */
+function minAdditionalBulbs(lights) {
+  const n = lights.length;
+  const covered = new Array(n).fill(false);
+
+  // Step 1: Mark positions covered by existing bulbs
+  for (let i = 0; i < n; i++) {
+    const v = lights[i];
+
+    if (v === 0) continue;
+
+    const left = Math.max(0, i - v);
+    const right = Math.min(n - 1, i + v);
+
+    for (let j = left; j <= right; j++) {
+      covered[j] = true;
+    }
+  }
+
+  // Step 2: Greedily install additional bulbs
+  let count = 0;
+
+  for (let i = 0; i < n; i++) {
+    if (covered[i]) continue;
+
+    // Install as far right as possible
+    const position = Math.min(i + 1, n - 1);
+
+    count++;
+
+    // Mark positions illuminated by this bulb
+    for (
+      let j = Math.max(0, position - 1);
+      j <= Math.min(n - 1, position + 1);
+      j++
+    ) {
+      covered[j] = true;
+    }
+  }
+
+  return count;
+}
