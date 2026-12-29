@@ -2033,3 +2033,125 @@ var getKth = function (lo, hi, k) {
 };
 
 console.log("hi baby", getKth(7, 11, 4));
+
+// You are given an array of integers nums and an integer k.
+
+// Return the number of contiguous subarrays where the product of all the elements in the subarray is strictly less than k.
+
+// Example 1:
+
+// Input: nums = [10,5,2,6], k = 100
+// Output: 8
+// Explanation: The 8 subarrays that have product less than 100 are:
+// [10], [5], [2], [6], [10, 5], [5, 2], [2, 6], [5, 2, 6]
+// Note that [10, 5, 2] is not included as the product of 100 is not strictly less than k.
+// Example 2:
+
+// Input: nums = [1,2,3], k = 0
+// Output: 0
+
+/**
+ * @param {number[]} nums
+ * @param {number} k
+ * @return {number}
+ */
+
+function numSubarrayProductLessThanK(nums, k) {
+  if (k <= 1) return 0;
+
+  let left = 0;
+  let product = 1;
+  let count = 0;
+
+  for (let right = 0; right < nums.length; right++) {
+    product *= nums[right];
+
+    while (product >= k) {
+      product /= nums[left];
+      left++;
+    }
+
+    count += right - left + 1;
+  }
+
+  return count;
+}
+
+// You are given an integer array nums. You can choose exactly one index (0-indexed) and remove the element. Notice that the index of the elements may change after the removal.
+
+// For example, if nums = [6,1,7,4,1]:
+
+// Choosing to remove index 1 results in nums = [6,7,4,1].
+// Choosing to remove index 2 results in nums = [6,1,4,1].
+// Choosing to remove index 4 results in nums = [6,1,7,4].
+// An array is fair if the sum of the odd-indexed values equals the sum of the even-indexed values.
+
+// Return the number of indices that you could choose such that after the removal, nums is fair.
+
+// Example 1:
+
+// Input: nums = [2,1,6,4]
+// Output: 1
+// Explanation:
+// Remove index 0: [1,6,4] -> Even sum: 1 + 4 = 5. Odd sum: 6. Not fair.
+// Remove index 1: [2,6,4] -> Even sum: 2 + 4 = 6. Odd sum: 6. Fair.
+// Remove index 2: [2,1,4] -> Even sum: 2 + 4 = 6. Odd sum: 1. Not fair.
+// Remove index 3: [2,1,6] -> Even sum: 2 + 6 = 8. Odd sum: 1. Not fair.
+// There is 1 index that you can remove to make nums fair.
+// Example 2:
+
+// Input: nums = [1,1,1]
+// Output: 3
+// Explanation: You can remove any index and the remaining array is fair.
+// Example 3:
+
+// Input: nums = [1,2,3]
+// Output: 0
+// Explanation: You cannot make a fair array after removing any index.
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+
+var waysToMakeFair = function (nums) {
+  let evenSum = 0;
+  let oddSum = 0;
+
+  for (let i = 0; i < nums.length; i++) {
+    if (i % 2 === 0) {
+      evenSum += nums[i];
+    } else {
+      oddSum += nums[i];
+    }
+  }
+
+  let count = 0;
+  let leftEven = 0;
+  let leftOdd = 0;
+
+  for (let i = 0; i < nums.length; i++) {
+    // Remove current element from right-side sums
+    if (i % 2 === 0) {
+      evenSum -= nums[i];
+    } else {
+      oddSum -= nums[i];
+    }
+
+    // Right-side indices flip parity after removal
+    const newEvenSum = leftEven + oddSum;
+    const newOddSum = leftOdd + evenSum;
+
+    if (newEvenSum === newOddSum) {
+      count++;
+    }
+
+    // Move current element into left-side sums
+    if (i % 2 === 0) {
+      leftEven += nums[i];
+    } else {
+      leftOdd += nums[i];
+    }
+  }
+
+  return count;
+};
