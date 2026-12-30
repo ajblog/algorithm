@@ -326,3 +326,59 @@ function numTeams(rating) {
 
   return teams;
 }
+
+// Alice and Bob take turns playing a game, with Alice starting first.
+
+// Initially, there is a number n on the chalkboard. On each player's turn, that player makes a move consisting of:
+
+// Choosing any integer x with 0 < x < n and n % x == 0.
+// Replacing the number n on the chalkboard with n - x.
+// Also, if a player cannot make a move, they lose the game.
+
+// Return true if and only if Alice wins the game, assuming both players play optimally.
+
+// Example 1:
+
+// Input: n = 2
+// Output: true
+// Explanation: Alice chooses 1, and Bob has no more moves.
+// Example 2:
+
+// Input: n = 3
+// Output: false
+// Explanation: Alice chooses 1, Bob chooses 1, and Alice has no more moves.
+var divisorGame = function (n) {
+  const dp = Array(n + 1).fill(false);
+
+  dp[1] = false;
+
+  for (let i = 2; i <= n; i++) {
+    for (let x = 1; x < i; x++) {
+      if (i % x === 0 && dp[i - x] === false) {
+        dp[i] = true;
+        break;
+      }
+    }
+  }
+
+  return dp[n];
+};
+
+// You are given an integer array cost where cost[i] is the cost of ith step on a staircase.
+
+// Once you pay the cost, you can either climb one or two steps.
+
+// You can either start from the step with index 0, or the step with index 1.
+
+// Return the minimum cost to reach the top of the staircase, which is the position just past the last step (index cost.length).
+
+function minCostClimbingStairs(cost) {
+  const n = cost.length;
+  const dp = new Array(n + 1).fill(0);
+
+  for (let i = 2; i <= n; i++) {
+    dp[i] = Math.min(dp[i - 1] + cost[i - 1], dp[i - 2] + cost[i - 2]);
+  }
+
+  return dp[n];
+}
